@@ -1,0 +1,224 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.page-container {
+  width: 100vw;
+  min-height: 95vh;
+  background: #f3f4f6;
+  /*display: flex;*/
+  justify-content: center;
+  align-items: center;
+  margin-left:0;
+  margin-right:0;
+  padding-top: 19px;
+  position:relative;
+}
+
+/*.content-wrapper {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  justify-content: center;
+}*/
+
+.apply-container {
+  width: 100vw;
+ /* display: flex;*/
+  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+.apply-wrapper {
+  margin-right: 5vw;
+  margin-left: 5vw;
+}
+
+/* HEADER */
+.apply-header {
+  width: 100%;
+  position: relative;
+  height: 70px;
+  margin-bottom: 10px;
+}
+
+.back-btn {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #4f46e5;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.title h2 {
+  margin: 0;
+}
+
+.title p {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* PROGRESS BAR */
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 6px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #7c3aed;
+  border-radius: 6px;
+}
+
+/* FORM CARD (FLOATING CARD LOOK) */
+.form-card {
+  background: white;
+  padding: 15px;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  box-sizing: content-box;
+  
+}
+
+/* STEP HEADER */
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.step-circle {
+  width: 34px;
+  height: 34px;
+  background: #7c3aed;
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 15px;
+}
+
+/* INPUTS */
+label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  margin-top: 6px;
+}
+
+textarea {
+  height: 90px;
+  resize: none;
+}
+
+/* BUTTONS */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.primary {
+  background: #7c3aed;
+  color: white;
+  padding: 11px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.primary:hover {
+  background: #6d28d9;
+}
+
+.secondary {
+  background: white;
+  border: 1px solid #d1d5db;
+  padding: 11px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* UPLOAD */
+.upload-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px dashed #d1d5db;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 12px;
+  background: #fafafa;
+}
+
+.upload-btn {
+  background: white;
+  border: 1px solid #d1d5db;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.upload-icon-img {
+  width: 16px;
+  height: 16px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .apply-header {
+    height: auto;
+  }
+
+  .back-btn,
+  .title {
+    position: static;
+    transform: none;
+    text-align: center;
+    display: block;
+  }
+}
