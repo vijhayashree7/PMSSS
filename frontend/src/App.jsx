@@ -8,6 +8,7 @@ import StudentDashboard from "./components/StudentDashboard";
 import AdminDashboard from "./components/AdminDashboard";
 import ApplyForm from "./components/ApplyForm";
 import Helpdesk from "./components/Helpdesk";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 export default function App() {
   const [currentRole, setCurrentRole] = useState(null); // "student" | "admin"
@@ -29,12 +30,14 @@ export default function App() {
         <Route path="/signup" element={<SignupPage />} />
 
         {/* STUDENT ROUTES */}
-        <Route
-          path="/home"
-          element={
-            currentRole === "student" ? <HomePage /> : <Navigate to="/" />
-          }
-        />
+       <Route
+  path="/home"
+  element={
+    <ProtectedRoute>
+      <HomePage />
+    </ProtectedRoute>
+  }
+/>
 
         <Route
           path="/student-dashboard"
@@ -62,16 +65,14 @@ export default function App() {
         />
 
         {/* ADMIN ROUTE */}
-        <Route
-          path="/admin-dashboard"
-          element={
-            currentRole === "admin" ? (
-              <AdminDashboard onLogout={handleLogout} />
-            ) : (
-              <Navigate to="/" />
-            )
-          }
-        />
+       <Route
+  path="/admin-dashboard"
+  element={
+    <ProtectedRoute>
+      <AdminDashboard />
+    </ProtectedRoute>
+  }
+/>
 
       </Routes>
     </BrowserRouter>

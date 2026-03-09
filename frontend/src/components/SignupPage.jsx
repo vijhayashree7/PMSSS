@@ -27,18 +27,44 @@ export default function SignupPage() {
 
   // Handle signup
   const handleSubmit = async (e) => {
-    e.preventDefault();
 
+    e.preventDefault();
     setError("");
 
-    // validation
-    if (
-      !formData.name ||
-      !formData.email ||
-      !formData.password ||
-      !formData.confirmPassword
-    ) {
-      setError("Please fill all fields");
+    /* ---------- Validation ---------- */
+
+    if (!formData.name.trim()) {
+      setError("Full name is required");
+      return;
+    }
+
+    if (!/^[a-zA-Z\s]+$/.test(formData.name)) {
+      setError("Name should contain only letters");
+      return;
+    }
+
+    if (!formData.email) {
+      setError("Email is required");
+      return;
+    }
+
+    if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      setError("Please enter a valid email");
+      return;
+    }
+
+    if (!formData.password) {
+      setError("Password is required");
+      return;
+    }
+
+    if (formData.password.length < 6) {
+      setError("Password must be at least 6 characters");
+      return;
+    }
+
+    if (!formData.confirmPassword) {
+      setError("Confirm your password");
       return;
     }
 
@@ -47,20 +73,19 @@ export default function SignupPage() {
       return;
     }
 
+    /* ---------- API Request ---------- */
+
     try {
 
-      console.log("Sending data:", formData);
-
-      const res = await API.post("/register", {
+      const res = await API.post("/api/register", {
         name: formData.name,
         email: formData.email,
         password: formData.password,
         role: formData.role
       });
 
-      alert(res.data.message);
+      alert(res.data.message || "Registration successful");
 
-      // redirect to login page
       navigate("/");
 
     } catch (err) {
@@ -74,32 +99,43 @@ export default function SignupPage() {
       }
 
     }
+
   };
 
   return (
     <div className="auth-container">
+
       <div className="auth-card">
 
         <div className="auth-header">
           <h1>🎓 PMSSS Portal</h1>
-          <p>Create a new account</p>
+          <p>Create your account</p>
         </div>
 
         <form onSubmit={handleSubmit}>
 
           <div className="auth-group">
-            <label>Full Name</label>
+
+            <label>
+              Full Name <span className="required">*</span>
+            </label>
+
             <input
               type="text"
               name="name"
-              placeholder="Your name"
+              placeholder="Enter your full name"
               value={formData.name}
               onChange={handleChange}
             />
+
           </div>
 
           <div className="auth-group">
-            <label>I am a</label>
+
+            <label>
+              I am a
+            </label>
+
             <select
               name="role"
               value={formData.role}
@@ -108,59 +144,78 @@ export default function SignupPage() {
               <option value="student">🎓 Student</option>
               <option value="admin">🛡️ Admin</option>
             </select>
+
           </div>
 
           <div className="auth-group">
-            <label>Email</label>
+
+            <label>
+              Email <span className="required">*</span>
+            </label>
+
             <input
               type="email"
               name="email"
-              placeholder="your@email.com"
+              placeholder="Enter your email"
               value={formData.email}
               onChange={handleChange}
             />
+
           </div>
 
           <div className="auth-group">
-            <label>Password</label>
+
+            <label>
+              Password <span className="required">*</span>
+            </label>
+
             <input
               type="password"
               name="password"
-              placeholder="••••••"
+              placeholder="Enter password"
               value={formData.password}
               onChange={handleChange}
             />
+
           </div>
 
           <div className="auth-group">
-            <label>Confirm Password</label>
+
+            <label>
+              Confirm Password <span className="required">*</span>
+            </label>
+
             <input
               type="password"
               name="confirmPassword"
-              placeholder="••••••"
+              placeholder="Re-enter password"
               value={formData.confirmPassword}
               onChange={handleChange}
             />
+
           </div>
 
           {error && <div className="auth-error">{error}</div>}
 
           <button className="auth-btn" type="submit">
-            ✨ Sign Up
+            Create Account
           </button>
 
         </form>
 
         <div className="auth-links">
+
           <button
             className="link-btn"
             onClick={() => navigate("/")}
           >
             Already have an account? Sign in
           </button>
+
         </div>
 
       </div>
+
     </div>
   );
 }
