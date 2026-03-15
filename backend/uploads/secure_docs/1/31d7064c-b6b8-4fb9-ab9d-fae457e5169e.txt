@@ -1,0 +1,4 @@
+RECEIPT
+Student: Shree
+Course: it
+Status: Pending
